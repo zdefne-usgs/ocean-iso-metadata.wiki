@@ -1,4 +1,5 @@
-Oean Data Standards
-http://www.oceandatastandards.org/resourcepool-mainmenu-7/metadata-mainmenu-8
+;Ocean Data Standards
+:   http://www.oceandatastandards.org/resourcepool-mainmenu-7/metadata-mainmenu-8   
 
-https://www.fgdc.gov/metadata/documents/FGDC_Sections_v40.xls/view
+
+   https://www.fgdc.gov/metadata/documents/FGDC_Sections_v40.xls/view
