@@ -5,3 +5,7 @@
 * Units definition 
 - https://github.com/Unidata/UDUNITS-2/tree/master/lib
 - https://www.unidata.ucar.edu/software/udunits/udunits-2.2.25/doc/udunits/udunits2.html#Database
+* NOAA Completeness Rubric
+- https://geo-ide.noaa.gov/wiki/index.php?title=Completeness_Rubric
+* NOAA Record services
+- https://www.ngdc.noaa.gov/docucomp/recordServices
