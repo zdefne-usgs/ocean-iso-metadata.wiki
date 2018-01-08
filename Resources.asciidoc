@@ -9,3 +9,5 @@
 - https://geo-ide.noaa.gov/wiki/index.php?title=Completeness_Rubric
 * NOAA Record services
 - https://www.ngdc.noaa.gov/docucomp/recordServices
+* ISO attributes
+- https://geo-ide.noaa.gov/wiki/index.php?title=ISO_Attributes
