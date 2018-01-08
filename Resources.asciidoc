@@ -4,3 +4,4 @@
 - https://www.fgdc.gov/metadata/documents/FGDC_Sections_v40.xls/view
 * Units definition 
 - https://github.com/Unidata/UDUNITS-2/tree/master/lib
+- https://www.unidata.ucar.edu/software/udunits/udunits-2.2.25/doc/udunits/udunits2.html#Database
