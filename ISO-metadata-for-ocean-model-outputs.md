@@ -1,7 +1,8 @@
 Welcome to the ocean-iso-metadata wiki!
-We are currently using the ISO service installed with our Thredds server. An example can be found  following the link below, and clicking on the link next to Access: ISO 
+We are currently using the ISO service installed on our Thredds server to convert generate ISO metadata. An example can be found  following the link below, and clicking on the link next to Access: ISO 
 
 http://geoport-dev.whoi.edu/thredds/sand/usgs/Projects/BBLEH/run071tRX/catalog.html?dataset=sand/usgs/Projects/BBLEH/run071tRX/00_dir_roms.ncml
 
+This programmatically created metadata data is then manually edited to complete any missing parts and to enhance the content.
 
 See [[Resources]] for some related information and more inspiration.
