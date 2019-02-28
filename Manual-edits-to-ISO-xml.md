@@ -95,6 +95,38 @@ multiple entries of long, lat, coordinate_s_g1 etc. in automatically created ISO
               </gmd:citedResponsibleParty>
 
 ```
+* Insert supplemantal information after </gmd:spatialRepresentationInfo> after </gmd:extent> before </gmd:MD_identificationInfo>
+```
+      <gmd:supplementalInformation>
+        <gco:CharacterString>The model has  Arakawa C-grid type staggered grids for each of the following; grid cell centers, cell-edge mid-points, and corners. Grid cells are of irregular sizes but are rectangular with maximum orthogonality while conforming to the curvilinear shape of the grid. Generally, vector quantities such as velocity are calculated at cell edges, whereas the scalar quantities such as density are calculated at cell centers. Geospatial vertical resolution is variable due to the sigma coordinate system of the numerical model.</gco:CharacterString>
+      </gmd:supplementalInformation>
+      </gmd:MD_DataIdentification>
+```
+* Update <gmi:MI_CoverageDescription>
+```
+    <gmi:MI_CoverageDescription>
+      <gmd:attributeDescription>
+        <gco:RecordType>Grid Cell</gco:RecordType>
+      </gmd:attributeDescription>
+      <gmd:contentType>
+        <gmd:MD_CoverageContentTypeCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#MD_CoverageContentTypeCode" codeListValue="modelResult">modelResult</gmd:MD_CoverageContentTypeCode>
+      </gmd:contentType>
+      <gmd:dimension>
+
+```
+* Insert "inapplicable" for for values with no units. e.g.
+```
+          <gmd:descriptor>
+            <gco:CharacterString>number of time-steps between the creation of history files</gco:CharacterString>
+          </gmd:descriptor>
+          <gmd:units gco:nilReason="inapplicable"/>
+```
+* Update the maintenance record
+```
+      <gmd:maintenanceNote>
+        <gco:CharacterString>This record was translated from NcML using UnidataDD2MI.xsl Version 2.3.2. (2017-11-02T10:37:40.108-04:00) and revised manually (2018-01-01)</gco:CharacterString>
+      </gmd:maintenanceNote>
+```
 * Include keywords. e.g.
 ```
   <attribute name="keywords" value="Earth Science Services > Models > Ocean General Circulation Models (OGCM)/Regional Ocean Models, Earth Science Services > Models > Weather Research/Forecast Models, Earth Science > Oceans > Ocean Temperature > Potential Temperature, Earth Science > Oceans > Salinity/Density > Salinity, Earth Science > Oceans > Sea Surface Topography > Sea Surface Height, Earth Science > Oceans > Ocean Circulation > Ocean Currents"/>
