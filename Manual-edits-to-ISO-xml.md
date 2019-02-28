@@ -1,9 +1,7 @@
 * Replace text (ncml text: ISO text):
-
 ```
 issued: publication
 ```
-
 * The following needs attention
 ```
 Organization info and Contact Info missing for people other than Originator
@@ -11,9 +9,93 @@ Example links for units do not work
 sediment_bed_thickness is not a CF standard name
 multiple entries of long, lat, coordinate_s_g1 etc. in automatically created ISO
 ```
+* Insert DOI for the document under <gmd:CI_Citation> (after)
+```
+            </gmd:MD_Identifier>
+          </gmd:identifier>
+          <gmd:identifier>
+            <gmd:MD_Identifier>
+              <gmd:code>
+                <gco:CharacterString>doi:10.5066/F7SB44QS</gco:CharacterString>
+              </gmd:code>
+            </gmd:MD_Identifier>
+```
+* Insert suggested citation under <gmd:MD_LegalConstraints> (after </gmd:useLimitation>)
+```
+          <gmd:otherConstraints>
+            <gco:CharacterString>Please cite this as: Defne, Zafer, and Ganju, N.K., 2018, USGS Barnegat Bay Hydrodynamic Model for March-September 2012: U.S. Geological Survey data release, https://doi.org/10.5066/F7SB44QS</gco:CharacterString>
+          </gmd:otherConstraints>
+```
+* Update project name
+```
+            <gmd:CI_Citation>
+              <gmd:title>
+                <gco:CharacterString>CMG_Portal</gco:CharacterString>
+              </gmd:title>
+              <gmd:date gco:nilReason="inapplicable"/>
+              <gmd:citedResponsibleParty>
+                <gmd:CI_ResponsibleParty>
+                  <gmd:organisationName>
+                    <gco:CharacterString>U.S. Geological Survey</gco:CharacterString>
+                  </gmd:organisationName>
+                  <gmd:contactInfo>
+                    <gmd:CI_Contact>
+                      <gmd:onlineResource>
+                        <gmd:CI_OnlineResource>
+                          <gmd:linkage>
+                            <gmd:URL>https://cmgdata.usgsportals.net/</gmd:URL>
+                          </gmd:linkage>
+                          <gmd:protocol>
+                            <gco:CharacterString>http</gco:CharacterString>
+                          </gmd:protocol>
+                          <gmd:description>
+                            <gco:CharacterString>U.S. Geological Survey Coastal Marine Geology (CMG) Portal provides model and measurement data together with related geospatial data pertaining to USGS CMG Program activites. </gco:CharacterString>
+                          </gmd:description>
+                        </gmd:CI_OnlineResource>
+                      </gmd:onlineResource>
+                    </gmd:CI_Contact>
+                  </gmd:contactInfo>
+                  <gmd:role>
+                    <gmd:CI_RoleCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_RoleCode"
+                             codeListValue="publisher">publisher</gmd:CI_RoleCode>
+                  </gmd:role>
+                </gmd:CI_ResponsibleParty>
+              </gmd:citedResponsibleParty>
+            </gmd:CI_Citation>
+```
+* Include <gmd:citedResponsibleParty> for any citation
+```
+              <gmd:citedResponsibleParty>
+                <gmd:CI_ResponsibleParty>
+                  <gmd:contactInfo>
+                    <gmd:CI_Contact>
+                      <gmd:onlineResource>
+                        <gmd:CI_OnlineResource>
+                          <gmd:linkage>
+                            <gmd:URL>https://doi.org/10.2112/SI78-004.1</gmd:URL>
+                          </gmd:linkage>
+                          <gmd:protocol>
+                            <gco:CharacterString>http</gco:CharacterString>
+                          </gmd:protocol>
+                          <gmd:description>
+                            <gco:CharacterString>A subsample of this data release, USGS Barnegat Bay Hydrodynamic Model for March-September 2012, was used to develop a coupler between the Regional Ocean Modeling System (ROMS) and the Water Quality Analysis Simulation Program (WASP). The subsample is exclusive to the Toms River subdomain and covers July–August 2012. 
+                            
+                            Suggested Citation: Defne, Z.; Spitz, F.J.; DePaul, V., and Wool, T.A., 2017. Toward a comprehensive water-quality modeling of Barnegat Bay: Development of ROMS to WASP coupler. In: Buchanan, G.A.; Belton, T.J., and Paudel, B. (eds.), A Comprehensive Assessment of Barnegat Bay-Little Egg Harbor, New Jersey.
+                            </gco:CharacterString>
+                          </gmd:description>
+                        </gmd:CI_OnlineResource>
+                      </gmd:onlineResource>
+                    </gmd:CI_Contact>
+                  </gmd:contactInfo>
+                  <gmd:role>
+                    <gmd:CI_RoleCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_RoleCode"
+                             codeListValue="publisher">publisher</gmd:CI_RoleCode>
+                  </gmd:role>
+                </gmd:CI_ResponsibleParty>
+              </gmd:citedResponsibleParty>
 
+```
 * Include keywords. e.g.
-
 ```
   <attribute name="keywords" value="Earth Science Services > Models > Ocean General Circulation Models (OGCM)/Regional Ocean Models, Earth Science Services > Models > Weather Research/Forecast Models, Earth Science > Oceans > Ocean Temperature > Potential Temperature, Earth Science > Oceans > Salinity/Density > Salinity, Earth Science > Oceans > Sea Surface Topography > Sea Surface Height, Earth Science > Oceans > Ocean Circulation > Ocean Currents"/>
   <attribute name="processing_level" type="String" value="The model results were compared against available water level, velocity, salinity and temperature measurements in the bay."/>
