@@ -4,9 +4,15 @@
 issued: publication
 ```
 
-* delete repeating lat-lon information 
+* The following needs attention
+```
+Organization info and Contact Info missing for people other than Originator
+Example links for units do not work
+sediment_bed_thickness is not a CF standard name
+multiple entries of long, lat, coordinate_s_g1 etc. in automatically created ISO
+```
 
-* Include keywords
+* Include keywords. e.g.
 
 ```
   <attribute name="keywords" value="Earth Science Services > Models > Ocean General Circulation Models (OGCM)/Regional Ocean Models, Earth Science Services > Models > Weather Research/Forecast Models, Earth Science > Oceans > Ocean Temperature > Potential Temperature, Earth Science > Oceans > Salinity/Density > Salinity, Earth Science > Oceans > Sea Surface Topography > Sea Surface Height, Earth Science > Oceans > Ocean Circulation > Ocean Currents"/>
