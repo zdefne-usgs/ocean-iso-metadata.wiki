@@ -1,18 +1,129 @@
+* The following needs attention
+  * Organization info and Contact Info missing for people other than Originator
+  * Example links for units do not work
+  * Some variables do not have CF standard name. e.g. sediment_bed_thickness
+  * multiple entries of long, lat, coordinate_s_g1 etc. in automatically created ISO
+
 * Replace text (ncml text: ISO text):
 ```
 issued: publication
 ```
-* The following needs attention
+
+* Replace <gmd:MD_GridSpatialRepresentation> under <gmd:spatialRepresentationInfo> with <gmd:MD_Georeferenceable>
 ```
-Organization info and Contact Info missing for people other than Originator
-Example links for units do not work
-sediment_bed_thickness is not a CF standard name
-multiple entries of long, lat, coordinate_s_g1 etc. in automatically created ISO
+    <gmd:MD_Georeferenceable>
+      <gmd:numberOfDimensions>
+        <gco:Integer>2</gco:Integer>
+      </gmd:numberOfDimensions>
+      <gmd:axisDimensionProperties>
+        <gmd:MD_Dimension>
+          <gmd:dimensionName>
+            <gmd:MD_DimensionNameTypeCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#MD_DimensionNameTypeCode"
+                                                codeListValue="vertical">vertical</gmd:MD_DimensionNameTypeCode>
+          </gmd:dimensionName>
+          <gmd:dimensionSize>
+            <gco:Integer>7</gco:Integer>
+          </gmd:dimensionSize>
+          <gmd:resolution>
+            <gco:Measure uom="meter">0.01</gco:Measure>
+          </gmd:resolution>
+        </gmd:MD_Dimension>
+      </gmd:axisDimensionProperties>
+      <gmd:axisDimensionProperties>
+        <gmd:MD_Dimension>
+          <gmd:dimensionName>
+            <gmd:MD_DimensionNameTypeCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#MD_DimensionNameTypeCode"
+                                                codeListValue="temporal">temporal</gmd:MD_DimensionNameTypeCode>
+          </gmd:dimensionName>
+          <gmd:dimensionSize>
+            <gco:Integer>10272</gco:Integer>
+          </gmd:dimensionSize>
+          <gmd:resolution>
+            <gco:Measure uom="minutes">30</gco:Measure>
+          </gmd:resolution>
+        </gmd:MD_Dimension>
+      </gmd:axisDimensionProperties>
+      <gmd:cellGeometry>
+        <gmd:MD_CellGeometryCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#MD_CellGeometryCode"
+                                     codeListValue="area">area</gmd:MD_CellGeometryCode>
+      </gmd:cellGeometry>
+      <gmd:transformationParameterAvailability>
+        <gco:Boolean>true</gco:Boolean>
+      </gmd:transformationParameterAvailability>
+      <gmd:controlPointAvailability/>
+      <gmd:orientationParameterAvailability/>
+      <gmd:georeferencedParameters>
+        <gco:Record xsi:type="gco:CharacterString_PropertyType">
+          <gco:CharacterString>Vertical coordinates</gco:CharacterString>
+        </gco:Record>
+      </gmd:georeferencedParameters>
+      <gmd:parameterCitation>
+        <gmd:CI_Citation>
+          <gmd:title>
+            <gco:CharacterString>CF Conventions and Metadata</gco:CharacterString>
+          </gmd:title>
+          <gmd:date>
+            <gmd:CI_Date>
+              <gmd:date>
+                <gco:Date>2017-08-01</gco:Date>
+              </gmd:date>
+              <gmd:dateType>
+                <gmd:CI_DateTypeCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_DateTypeCode"
+                                             codeListValue="lastUpdate">lastUpdate</gmd:CI_DateTypeCode>
+              </gmd:dateType>
+            </gmd:CI_Date>
+          </gmd:date>
+            <gmd:citedResponsibleParty>
+              <gmd:CI_ResponsibleParty>
+                <gmd:organisationName>
+                  <gco:CharacterString>Climate and Forecast (CF) Metadata Conventions Organization</gco:CharacterString>
+                </gmd:organisationName>
+                <gmd:contactInfo>
+                  <gmd:CI_Contact>
+                    <gmd:onlineResource>
+                      <gmd:CI_OnlineResource>
+                        <gmd:linkage>
+                          <gmd:URL>http://cfconventions.org/Data/cf-conventions/cf-conventions-1.7/cf-conventions.html#parametric-v-coord </gmd:URL>
+                        </gmd:linkage>
+                        <gmd:name> 
+                            <gco:CharacterString>CF Conventions Specification</gco:CharacterString> 
+                        </gmd:name> 
+                        <gmd:description> 
+                            <gco:CharacterString>Specification for CF-Conventions that describes coordinate calculations.</gco:CharacterString> 
+                        </gmd:description> 
+                        <gmd:protocol>
+                          <gco:CharacterString>WWW:LINK</gco:CharacterString>
+                        </gmd:protocol>
+                        <gmd:applicationProfile>
+                          <gco:CharacterString>web browser</gco:CharacterString>
+                        </gmd:applicationProfile>
+                        <gmd:name>
+                          <gco:CharacterString/>
+                        </gmd:name>
+                        <gmd:description>
+                          <gco:CharacterString/>
+                        </gmd:description>
+                        <gmd:function>
+                          <gmd:CI_OnLineFunctionCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_OnLineFunctionCode"
+                                   codeListValue="information">information</gmd:CI_OnLineFunctionCode>
+                        </gmd:function>
+                      </gmd:CI_OnlineResource>
+                    </gmd:onlineResource>
+                  </gmd:CI_Contact>
+                </gmd:contactInfo>
+                <gmd:role>
+                  <gmd:CI_RoleCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_RoleCode"
+                       codeListValue="author">author</gmd:CI_RoleCode>
+                </gmd:role>
+            </gmd:CI_ResponsibleParty>
+          </gmd:citedResponsibleParty>
+        </gmd:CI_Citation>
+      </gmd:parameterCitation>
+    </gmd:MD_Georeferenceable>
 ```
-* Insert DOI for the document under <gmd:CI_Citation> (after)
+
+* Insert DOI for the document under <gmd:CI_Citation> under <gmd:identificationInfo> for the data release itself (after )
 ```
-            </gmd:MD_Identifier>
-          </gmd:identifier>
           <gmd:identifier>
             <gmd:MD_Identifier>
               <gmd:code>
