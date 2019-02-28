@@ -203,7 +203,7 @@ after e.g.
             <gco:CharacterString>Please cite this as: Defne, Zafer, and Ganju, N.K., 2018, USGS Barnegat Bay Hydrodynamic Model for March-September 2012: U.S. Geological Survey data release, https://doi.org/10.5066/F7SB44QS</gco:CharacterString>
           </gmd:otherConstraints>
 ```
-* Update project name
+* Update `<gmd:citedResponsibleParty>` for CMG_Portal entity. **Note: Portal address may change)**
 ```
             <gmd:CI_Citation>
               <gmd:title>
@@ -270,8 +270,65 @@ after e.g.
                   </gmd:role>
                 </gmd:CI_ResponsibleParty>
               </gmd:citedResponsibleParty>
+```
+
+* Remove citation to Unidata Common Data Model from `<gmd:aggregationInfo>`
+
+* Insert any additional citation (e.g. Larger work citation) as cross reference under `<gmd:aggregationInfo>` 
+```
+      <gmd:aggregationInfo>
+        <gmd:MD_AggregateInformation>
+                                               
+                                     
+          <gmd:aggregateDataSetName>
+            <gmd:CI_Citation>
+              <gmd:title>
+                <gco:CharacterString>Toward a Comprehensive Water-Quality Modeling of Barnegat Bay: Development of ROMS to WASP Coupler</gco:CharacterString>
+              </gmd:title>
+              <gmd:date gco:nilReason="inapplicable"/>
+              <gmd:citedResponsibleParty>
+                <gmd:CI_ResponsibleParty>
+                  <gmd:contactInfo>
+                    <gmd:CI_Contact>
+                      <gmd:onlineResource>
+                        <gmd:CI_OnlineResource>
+                          <gmd:linkage>
+                            <gmd:URL>https://doi.org/10.2112/SI78-004.1</gmd:URL>
+                          </gmd:linkage>
+                          <gmd:protocol>
+                            <gco:CharacterString>http</gco:CharacterString>
+                          </gmd:protocol>
+                          <gmd:description>
+                            <gco:CharacterString>A subsample of this data release, USGS Barnegat Bay Hydrodynamic Model for March-September 2012, was used to develop a coupler between the Regional Ocean Modeling System (ROMS) and the Water Quality Analysis Simulation Program (WASP). The subsample is exclusive to the Toms River subdomain and covers July–August 2012. 
+                            
+                            Suggested Citation: Defne, Z.; Spitz, F.J.; DePaul, V., and Wool, T.A., 2017. Toward a comprehensive water-quality modeling of Barnegat Bay: Development of ROMS to WASP coupler. In: Buchanan, G.A.; Belton, T.J., and Paudel, B. (eds.), A Comprehensive Assessment of Barnegat Bay-Little Egg Harbor, New Jersey.
+                            </gco:CharacterString>
+                          </gmd:description>
+                        </gmd:CI_OnlineResource>
+                      </gmd:onlineResource>
+                    </gmd:CI_Contact>
+                  </gmd:contactInfo>
+                  <gmd:role>
+                    <gmd:CI_RoleCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_RoleCode"
+                             codeListValue="publisher">publisher</gmd:CI_RoleCode>
+                  </gmd:role>
+                </gmd:CI_ResponsibleParty>
+              </gmd:citedResponsibleParty>
+            </gmd:CI_Citation>
+          </gmd:aggregateDataSetName>
+          <gmd:associationType>
+            <gmd:DS_AssociationTypeCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#DS_AssociationTypeCode"
+                                              codeListValue="crossReference">crossReference</gmd:DS_AssociationTypeCode>
+          </gmd:associationType>
+          <gmd:initiativeType>
+            <gmd:DS_InitiativeTypeCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#DS_InitiativeTypeCode"
+                                             codeListValue="process">process</gmd:DS_InitiativeTypeCode>
+          </gmd:initiativeType>
+        </gmd:MD_AggregateInformation>
+      </gmd:aggregationInfo>
 
 ```
+
 * Insert supplemantal information after </gmd:spatialRepresentationInfo> after </gmd:extent> before </gmd:MD_identificationInfo>
 ```
       <gmd:supplementalInformation>
