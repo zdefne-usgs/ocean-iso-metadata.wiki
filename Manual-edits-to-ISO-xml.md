@@ -9,7 +9,7 @@
 issued: publication
 ```
 
-* Replace <gmd:MD_GridSpatialRepresentation> under <gmd:spatialRepresentationInfo> with <gmd:MD_Georeferenceable>
+* Replace <gmd:MD_GridSpatialRepresentation> under `<gmd:spatialRepresentationInfo>` with `<gmd:MD_Georeferenceable>`
 ```
     <gmd:MD_Georeferenceable>
       <gmd:numberOfDimensions>
@@ -122,7 +122,7 @@ issued: publication
     </gmd:MD_Georeferenceable>
 ```
 
-* Insert DOI for the document under <gmd:CI_Citation> under <gmd:identificationInfo> for the data release itself (after )
+* Insert DOI for the document under `<gmd:CI_Citation>` under `<gmd:identificationInfo>` for the data release itself 
 ```
           <gmd:identifier>
             <gmd:MD_Identifier>
@@ -131,7 +131,73 @@ issued: publication
               </gmd:code>
             </gmd:MD_Identifier>
 ```
-* Insert suggested citation under <gmd:MD_LegalConstraints> (after </gmd:useLimitation>)
+after e.g.
+```
+              <gmd:code>
+                <gco:CharacterString>sand/usgs/Projects/BBLEH/run071tRX/00_dir_roms.ncml</gco:CharacterString>
+              </gmd:code>
+```
+* Insert another `<gmd:citedResponsibleParty>` after `<gmd:citedResponsibleParty>` for people 
+```
+          <gmd:citedResponsibleParty>
+            <gmd:CI_ResponsibleParty>
+              <gmd:organisationName>
+                <gco:CharacterString>U.S. Geological Survey</gco:CharacterString>
+              </gmd:organisationName>
+              <gmd:role>
+                <gmd:CI_RoleCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_RoleCode"
+                                         codeListValue="publisher">publisher</gmd:CI_RoleCode>
+              </gmd:role>
+            </gmd:CI_ResponsibleParty>
+          </gmd:citedResponsibleParty>
+          <gmd:otherCitationDetails>
+            <gco:CharacterString>A selection of model output fields are also available at the USGS Oceanographic Data and Model Portal, https://cmgdata.usgsportals.net . </gco:CharacterString>
+          </gmd:otherCitationDetails>
+        </gmd:CI_Citation>
+      </gmd:citation>
+      <gmd:abstract>
+        <gco:CharacterString>Simulation of hydrodynamic circulation in Barnegat Bay for the period from 03-01-2012 to 10-01-2012. The bathymetry of the model was based on the National Ocean Service Hydrographic Survey data, and updated with recent bathymetric measurements. At the landward end (western boundary), we specified point sources of freshwater in accordance with USGS streamflow measurements at 7 gauges, and a radiation boundary condition that allows tidal energy to propagate landward. On the seaward end, tidal water level and velocity amplitudes from the ADCIRC tidal database for the North Atlantic were applied. These were supplemented by the subtidal water level and subtidal barotropic velocity from the ESPreSSO model, which covers the Mid-Atlantic Bight at 6-kilometer resolution. At the ocean boundary, a combination of Chapman, Flather, and gradient boundary conditions were used. Salinity and temperature was also supplied by the ESPreSSO model. A radiation condition with nudging on a 6-hour timescale for tracers allowed for relaxation of the model solution relative to the forcing data, which prevented sharp gradients at the seaward boundary and subsequent oscillations in the solution. We applied meteorological forcing from North American Mesoscale Model at the ocean-atmosphere interface. The bulk flux parameterization routine was used with 3-hour wind velocity, air pressure, long and shortwave radiation, relative humidity, and rain inputs. For more details on the model set up see Defne and Ganju, 2015. Reference: Defne, Zafer, and Ganju, N. K., 2015, Quantifying the residence time and flushing characteristics of a shallow, back-barrier estuary: application of hydrodynamic and particle tracking models, Estuaries and Coasts, 38, 1719-1734</gco:CharacterString>
+      </gmd:abstract>
+      <gmd:purpose>
+        <gco:CharacterString>This simulation was designed to provide hydrodynamic modeling results on a native grid and time step to support the scientific research on hydrodynamic circulation and water quality in Barnegat Bay. These model results may also be reused to support any prospective research work where appropriate.</gco:CharacterString>
+      </gmd:purpose>
+      <gmd:credit>
+        <gco:CharacterString>Funding was provided by the Coastal and Marine Geology Program of the U.S. Geological Survey and the New Jersey Department of Environmental Protection. Assistance was provided by John Warner for numerical modeling, Jennifer Miselis and Brian Andrews for model grid. Hydrologic data were collected by the New Jersey Water Science Center of the U.S. Geological Survey </gco:CharacterString>
+      </gmd:credit>
+      <gmd:status>
+        <gmd:MD_ProgressCode codeList="http://www.isotc211.org/2005/resources/Codelist/gmxCodelists.xml#MD_ProgressCode" codeListValue="completed" codeSpace="001">completed</gmd:MD_ProgressCode>
+      </gmd:status>
+```
+
+* Include keywords under <gmd:MD_Keywords>
+```
+  <attribute name="keywords" value="Earth Science Services > Models > Ocean General Circulation Models (OGCM)/Regional Ocean Models, Earth Science Services > Models > Weather Research/Forecast Models, Earth Science > Oceans > Ocean Temperature > Potential Temperature, Earth Science > Oceans > Salinity/Density > Salinity, Earth Science > Oceans > Sea Surface Topography > Sea Surface Height, Earth Science > Oceans > Ocean Circulation > Ocean Currents"/>
+  <attribute name="processing_level" type="String" value="The model results were compared against available water level, velocity, salinity and temperature measurements in the bay."/>
+  <attribute name="locations" value="Continent > North America > United States Of America > New Jersey, Ocean > Atlantic Ocean > Nrth Atlantic Ocean"/>
+  <attribute name="locations_vocabulary" value="GCMD Location Keywords"/>
+  <attribute name="keywords_vocabulary" value="GCMD Science Keywords" />
+  <attribute name="standard_name_vocabulary" value="CF Standard Name Table v39"/>
+  <attribute name="Metadata_Conventions" type="String" value="Unidata Dataset Discovery v1.0"/>
+  <attribute name="Metadata_Link" type="String" value="https://www.sciencebase.gov/catalog/item/59f8af92e4b063d5d309f043"/>
+  <attribute name="time_coverage_start" type="String" value="2012-03-01T00:00:00"/>
+  <attribute name="time_coverage_end" type="String" value="2012-10-01T00:00:00"/>
+  <attribute name="time_coverage_durationn" type="String" value="P0Y7M" />
+  <attribute name="time_coverage_resolution" type="String" value="PT30M" />
+  <attribute name="geospatial_vertical_min" type="String" value="0"/>
+  <attribute name="geospatial_vertical_max" type="String" value="25.0"/>
+  <attribute name="geospatial_vertical_positive" value="down" />  
+  <attribute name="geospatial_vertical_units" value="meter" />
+  <attribute name="geospatial_vertical_resolution" value="0.01" />  
+  <attribute name="date_created" value="2015-04-01" />
+  <attribute name="date_modified" value="2015-04-01" />
+  <attribute name="date_issued" value="2017-12-01" />
+  <attribute name="date_metadata_modified" value="2017-11-01" />
+  <attribute name="institution" value="U.S. Geological Survey" />
+  <attribute name="acknowledgment" value="Funding was provided by the Coastal and Marine Geology Program of the U.S. Geological Survey the New Jersey Department of Environmental Protection. Assistance was provided by John Warner for numrical modeling, Jennifer Miselis and Brian Andrews for model grid. Hydrologic data were collected by the New Jersey Water Science Center of the U.S. Geological Survey " />
+  <attribute name="comment" value="Selected model output fields are also available at the USGS Oceanographic Data and Model Portal, http://cmgdata.usgsportals.net" />
+```
+
+* Insert suggested citation under `<gmd:MD_LegalConstraints>` (after `</gmd:useLimitation>`)
 ```
           <gmd:otherConstraints>
             <gco:CharacterString>Please cite this as: Defne, Zafer, and Ganju, N.K., 2018, USGS Barnegat Bay Hydrodynamic Model for March-September 2012: U.S. Geological Survey data release, https://doi.org/10.5066/F7SB44QS</gco:CharacterString>
@@ -237,31 +303,4 @@ issued: publication
       <gmd:maintenanceNote>
         <gco:CharacterString>This record was translated from NcML using UnidataDD2MI.xsl Version 2.3.2. (2017-11-02T10:37:40.108-04:00) and revised manually (2018-01-01)</gco:CharacterString>
       </gmd:maintenanceNote>
-```
-* Include keywords. e.g.
-```
-  <attribute name="keywords" value="Earth Science Services > Models > Ocean General Circulation Models (OGCM)/Regional Ocean Models, Earth Science Services > Models > Weather Research/Forecast Models, Earth Science > Oceans > Ocean Temperature > Potential Temperature, Earth Science > Oceans > Salinity/Density > Salinity, Earth Science > Oceans > Sea Surface Topography > Sea Surface Height, Earth Science > Oceans > Ocean Circulation > Ocean Currents"/>
-  <attribute name="processing_level" type="String" value="The model results were compared against available water level, velocity, salinity and temperature measurements in the bay."/>
-  <attribute name="locations" value="Continent > North America > United States Of America > New Jersey, Ocean > Atlantic Ocean > Nrth Atlantic Ocean"/>
-  <attribute name="locations_vocabulary" value="GCMD Location Keywords"/>
-  <attribute name="keywords_vocabulary" value="GCMD Science Keywords" />
-  <attribute name="standard_name_vocabulary" value="CF Standard Name Table v39"/>
-  <attribute name="Metadata_Conventions" type="String" value="Unidata Dataset Discovery v1.0"/>
-  <attribute name="Metadata_Link" type="String" value="https://www.sciencebase.gov/catalog/item/59f8af92e4b063d5d309f043"/>
-  <attribute name="time_coverage_start" type="String" value="2012-03-01T00:00:00"/>
-  <attribute name="time_coverage_end" type="String" value="2012-10-01T00:00:00"/>
-  <attribute name="time_coverage_durationn" type="String" value="P0Y7M" />
-  <attribute name="time_coverage_resolution" type="String" value="PT30M" />
-  <attribute name="geospatial_vertical_min" type="String" value="0"/>
-  <attribute name="geospatial_vertical_max" type="String" value="25.0"/>
-  <attribute name="geospatial_vertical_positive" value="down" />  
-  <attribute name="geospatial_vertical_units" value="meter" />
-  <attribute name="geospatial_vertical_resolution" value="0.01" />  
-  <attribute name="date_created" value="2015-04-01" />
-  <attribute name="date_modified" value="2015-04-01" />
-  <attribute name="date_issued" value="2017-12-01" />
-  <attribute name="date_metadata_modified" value="2017-11-01" />
-  <attribute name="institution" value="U.S. Geological Survey" />
-  <attribute name="acknowledgment" value="Funding was provided by the Coastal and Marine Geology Program of the U.S. Geological Survey the New Jersey Department of Environmental Protection. Assistance was provided by John Warner for numrical modeling, Jennifer Miselis and Brian Andrews for model grid. Hydrologic data were collected by the New Jersey Water Science Center of the U.S. Geological Survey " />
-  <attribute name="comment" value="Selected model output fields are also available at the USGS Oceanographic Data and Model Portal, http://cmgdata.usgsportals.net" />
 ```
