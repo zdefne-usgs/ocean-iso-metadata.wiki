@@ -177,7 +177,7 @@ after e.g.
 ```
   <attribute name="keywords" value="Earth Science Services > Models > Ocean General Circulation Models (OGCM)/Regional Ocean Models, Earth Science Services > Models > Weather Research/Forecast Models, Earth Science > Oceans > Ocean Temperature > Potential Temperature, Earth Science > Oceans > Salinity/Density > Salinity, Earth Science > Oceans > Sea Surface Topography > Sea Surface Height, Earth Science > Oceans > Ocean Circulation > Ocean Currents"/>
   <attribute name="processing_level" type="String" value="The model results were compared against available water level, velocity, salinity and temperature measurements in the bay."/>
-  <attribute name="locations" value="Continent > North America > United States Of America > New Jersey, Ocean > Atlantic Ocean > Nrth Atlantic Ocean"/>
+  <attribute name="locations" value="Continent > North America > United States Of America > New Jersey, Ocean > Atlantic Ocean > North Atlantic Ocean"/>
   <attribute name="locations_vocabulary" value="GCMD Location Keywords"/>
   <attribute name="keywords_vocabulary" value="GCMD Science Keywords" />
   <attribute name="standard_name_vocabulary" value="CF Standard Name Table v39"/>
