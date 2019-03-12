@@ -20,4 +20,4 @@ This programmatically created metadata data is then [manually edited](https://gi
 
 ### Resources
 
-See [[Resources]] for some related information and more inspiration.
+See [[Resources]] for some related information.
