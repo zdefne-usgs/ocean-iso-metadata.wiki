@@ -1,3 +1,5 @@
+* See https://github.com/zdefne-usgs/ocean-iso-metadata/issues[Issues] for help with specific questions.
+
 * Ocean Data Standards                     
 - http://www.oceandatastandards.org/resourcepool-mainmenu-7/metadata-mainmenu-8   
 * FGDC to ISO crosswalk
