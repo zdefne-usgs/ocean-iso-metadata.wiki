@@ -10,7 +10,7 @@ for more details, see the [yaml2ncml page](https://github.com/USGS-CMG/yaml2ncml
 `yaml2ncml roms.yaml --output=roms.ncml`
 
 ### 2. ncml to ISO metadata
-Use the ncISO utility to create ISO metadata from ncml file. For more details see [NOAA PMEL nciso project page](https://github.com/NOAA-PMEL/uafnciso)
+Use the ncISO utility to create ISO metadata from ncml file. For more details see [NOAA PMEL nciso project page](https://github.com/NOAA-PMEL/uafnciso). These instructions and the command below are for ncISO-2.3.4.jar. You can download that or the latest version [here](https://github.com/NOAA-PMEL/uafnciso/releases).
 
 `java -Xms1024m -Xmx1024m -jar ncISO-2.3.4.jar -ts http://geoport-dev.whoi.edu/thredds/sand/usgs/Projects/BBLEH/run071tRX/catalog.xml -num 1 -depth 20 -iso true`
 
