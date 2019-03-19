@@ -1,1 +1,1 @@
-sd
+![Model output release framework](https://github.com/zdefne-usgs/ocean-iso-metadata/blob/master/Model_output_release_schema.png?raw=true)
