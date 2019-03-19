@@ -11,6 +11,8 @@
 - https://geo-ide.noaa.gov/wiki/index.php?title=Completeness_Rubric
 * NOAA Record services
 - https://www.ngdc.noaa.gov/docucomp/recordServices
+* Python metadata parser
+- https://github.com/consbio/gis-metadata-parser
 * ISO attributes
 - https://geo-ide.noaa.gov/wiki/index.php?title=ISO_Attributes
 * ISO FAQ
