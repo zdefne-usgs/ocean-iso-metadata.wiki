@@ -164,7 +164,7 @@ after e.g.
       </gmd:status>
 ```
 
-* Include keywords under <gmd:MD_Keywords>
+* Include keywords under <gmd:MD_Keywords>. You can use [NASA Global Change Master Directory (GCMD) Keywords](https://wiki.earthdata.nasa.gov/display/CMR/GCMD+Keyword+Access) for this purpose.
 ```
   <attribute name="keywords" value="Earth Science Services > Models > Ocean General Circulation Models (OGCM)/Regional Ocean Models, Earth Science Services > Models > Weather Research/Forecast Models, Earth Science > Oceans > Ocean Temperature > Potential Temperature, Earth Science > Oceans > Salinity/Density > Salinity, Earth Science > Oceans > Sea Surface Topography > Sea Surface Height, Earth Science > Oceans > Ocean Circulation > Ocean Currents"/>
   <attribute name="processing_level" type="String" value="The model results were compared against available water level, velocity, salinity and temperature measurements in the bay."/>
@@ -198,7 +198,7 @@ after e.g.
             <gco:CharacterString>Please cite this as: Defne, Zafer, and Ganju, N.K., 2018, USGS Barnegat Bay Hydrodynamic Model for March-September 2012: U.S. Geological Survey data release, https://doi.org/10.5066/F7SB44QS</gco:CharacterString>
           </gmd:otherConstraints>
 ```
-* Update `<gmd:citedResponsibleParty>` for CMG_Portal entity. **Note: Portal address may change)**
+* Update `<gmd:citedResponsibleParty>` for CMG_Portal entity. 
 ```
             <gmd:CI_Citation>
               <gmd:title>
@@ -228,8 +228,7 @@ after e.g.
                     </gmd:CI_Contact>
                   </gmd:contactInfo>
                   <gmd:role>
-                    <gmd:CI_RoleCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_RoleCode"
-                             codeListValue="publisher">publisher</gmd:CI_RoleCode>
+                    <gmd:CI_RoleCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_RoleCode" codeListValue="publisher">publisher</gmd:CI_RoleCode>
                   </gmd:role>
                 </gmd:CI_ResponsibleParty>
               </gmd:citedResponsibleParty>
@@ -260,8 +259,7 @@ after e.g.
                     </gmd:CI_Contact>
                   </gmd:contactInfo>
                   <gmd:role>
-                    <gmd:CI_RoleCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_RoleCode"
-                             codeListValue="publisher">publisher</gmd:CI_RoleCode>
+                    <gmd:CI_RoleCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_RoleCode" codeListValue="publisher">publisher</gmd:CI_RoleCode>
                   </gmd:role>
                 </gmd:CI_ResponsibleParty>
               </gmd:citedResponsibleParty>
@@ -269,12 +267,10 @@ after e.g.
 
 * Remove citation to Unidata Common Data Model from `<gmd:aggregationInfo>`
 
-* Insert any additional citation (e.g. Larger work citation) as cross reference under `<gmd:aggregationInfo>` 
+* Insert any additional citation (e.g. Larger work citation) as cross reference under `<gmd:aggregationInfo>`. For example information on accompanying technical paper. 
 ```
       <gmd:aggregationInfo>
         <gmd:MD_AggregateInformation>
-                                               
-                                     
           <gmd:aggregateDataSetName>
             <gmd:CI_Citation>
               <gmd:title>
@@ -294,9 +290,7 @@ after e.g.
                             <gco:CharacterString>http</gco:CharacterString>
                           </gmd:protocol>
                           <gmd:description>
-                            <gco:CharacterString>A subsample of this data release, USGS Barnegat Bay Hydrodynamic Model for March-September 2012, was used to develop a coupler between the Regional Ocean Modeling System (ROMS) and the Water Quality Analysis Simulation Program (WASP). The subsample is exclusive to the Toms River subdomain and covers July–August 2012. 
-                            
-                            Suggested Citation: Defne, Z.; Spitz, F.J.; DePaul, V., and Wool, T.A., 2017. Toward a comprehensive water-quality modeling of Barnegat Bay: Development of ROMS to WASP coupler. In: Buchanan, G.A.; Belton, T.J., and Paudel, B. (eds.), A Comprehensive Assessment of Barnegat Bay-Little Egg Harbor, New Jersey.
+                            <gco:CharacterString>A subsample of this data release, USGS Barnegat Bay Hydrodynamic Model for March-September 2012, was used to develop a coupler between the Regional Ocean Modeling System (ROMS) and the Water Quality Analysis Simulation Program (WASP). The subsample is exclusive to the Toms River subdomain and covers July–August 2012. Suggested Citation: Defne, Z.; Spitz, F.J.; DePaul, V., and Wool, T.A., 2017. Toward a comprehensive water-quality modeling of Barnegat Bay: Development of ROMS to WASP coupler. In: Buchanan, G.A.; Belton, T.J., and Paudel, B. (eds.), A Comprehensive Assessment of Barnegat Bay-Little Egg Harbor, New Jersey.
                             </gco:CharacterString>
                           </gmd:description>
                         </gmd:CI_OnlineResource>
@@ -304,20 +298,17 @@ after e.g.
                     </gmd:CI_Contact>
                   </gmd:contactInfo>
                   <gmd:role>
-                    <gmd:CI_RoleCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_RoleCode"
-                             codeListValue="publisher">publisher</gmd:CI_RoleCode>
+                    <gmd:CI_RoleCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_RoleCode" codeListValue="publisher">publisher</gmd:CI_RoleCode>
                   </gmd:role>
                 </gmd:CI_ResponsibleParty>
               </gmd:citedResponsibleParty>
             </gmd:CI_Citation>
           </gmd:aggregateDataSetName>
           <gmd:associationType>
-            <gmd:DS_AssociationTypeCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#DS_AssociationTypeCode"
-                                              codeListValue="crossReference">crossReference</gmd:DS_AssociationTypeCode>
+            <gmd:DS_AssociationTypeCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#DS_AssociationTypeCode" codeListValue="crossReference">crossReference</gmd:DS_AssociationTypeCode>
           </gmd:associationType>
           <gmd:initiativeType>
-            <gmd:DS_InitiativeTypeCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#DS_InitiativeTypeCode"
-                                             codeListValue="process">process</gmd:DS_InitiativeTypeCode>
+            <gmd:DS_InitiativeTypeCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#DS_InitiativeTypeCode" codeListValue="process">process</gmd:DS_InitiativeTypeCode>
           </gmd:initiativeType>
         </gmd:MD_AggregateInformation>
       </gmd:aggregationInfo>
@@ -350,7 +341,7 @@ after e.g.
           </gmd:descriptor>
           <gmd:units gco:nilReason="inapplicable"/>
 ```
-* Update the maintenance record
+* Update the maintenance record reflecting the manual edits.
 ```
       <gmd:maintenanceNote>
         <gco:CharacterString>This record was translated from NcML using UnidataDD2MI.xsl Version 2.3.2. (2017-11-02T10:37:40.108-04:00) and revised manually (2018-01-01)</gco:CharacterString>
