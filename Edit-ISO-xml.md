@@ -8,12 +8,10 @@
 `<gmd:units xlink:href="https://raw.githubusercontent.com/Unidata/UDUNITS-2/master/lib/udunits2-base.xml#meter"/>`
 
 
-* Replace text (ncml text: ISO text):
-```
-issued: publication
-```
+* Replace text ncml text ``` issued``` with ISO text ```publication```
 
-* Replace <gmd:MD_GridSpatialRepresentation> under `<gmd:spatialRepresentationInfo>` with `<gmd:MD_Georeferenceable>`
+
+* Grid spatial represrntation needs to be updated for georeferenced model output (model output with real world coordinates). For example, replace <gmd:MD_GridSpatialRepresentation> under `<gmd:spatialRepresentationInfo>` with `<gmd:MD_Georeferenceable>`
 ```
     <gmd:MD_Georeferenceable>
       <gmd:numberOfDimensions>
@@ -22,8 +20,7 @@ issued: publication
       <gmd:axisDimensionProperties>
         <gmd:MD_Dimension>
           <gmd:dimensionName>
-            <gmd:MD_DimensionNameTypeCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#MD_DimensionNameTypeCode"
-                                                codeListValue="vertical">vertical</gmd:MD_DimensionNameTypeCode>
+            <gmd:MD_DimensionNameTypeCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#MD_DimensionNameTypeCode" codeListValue="vertical">vertical</gmd:MD_DimensionNameTypeCode>
           </gmd:dimensionName>
           <gmd:dimensionSize>
             <gco:Integer>7</gco:Integer>
@@ -36,8 +33,7 @@ issued: publication
       <gmd:axisDimensionProperties>
         <gmd:MD_Dimension>
           <gmd:dimensionName>
-            <gmd:MD_DimensionNameTypeCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#MD_DimensionNameTypeCode"
-                                                codeListValue="temporal">temporal</gmd:MD_DimensionNameTypeCode>
+            <gmd:MD_DimensionNameTypeCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#MD_DimensionNameTypeCode" codeListValue="temporal">temporal</gmd:MD_DimensionNameTypeCode>
           </gmd:dimensionName>
           <gmd:dimensionSize>
             <gco:Integer>10272</gco:Integer>
@@ -48,8 +44,7 @@ issued: publication
         </gmd:MD_Dimension>
       </gmd:axisDimensionProperties>
       <gmd:cellGeometry>
-        <gmd:MD_CellGeometryCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#MD_CellGeometryCode"
-                                     codeListValue="area">area</gmd:MD_CellGeometryCode>
+        <gmd:MD_CellGeometryCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#MD_CellGeometryCode" codeListValue="area">area</gmd:MD_CellGeometryCode>
       </gmd:cellGeometry>
       <gmd:transformationParameterAvailability>
         <gco:Boolean>true</gco:Boolean>
@@ -72,8 +67,7 @@ issued: publication
                 <gco:Date>2017-08-01</gco:Date>
               </gmd:date>
               <gmd:dateType>
-                <gmd:CI_DateTypeCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_DateTypeCode"
-                                             codeListValue="lastUpdate">lastUpdate</gmd:CI_DateTypeCode>
+                <gmd:CI_DateTypeCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_DateTypeCode" codeListValue="lastUpdate">lastUpdate</gmd:CI_DateTypeCode>
               </gmd:dateType>
             </gmd:CI_Date>
           </gmd:date>
@@ -108,16 +102,14 @@ issued: publication
                           <gco:CharacterString/>
                         </gmd:description>
                         <gmd:function>
-                          <gmd:CI_OnLineFunctionCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_OnLineFunctionCode"
-                                   codeListValue="information">information</gmd:CI_OnLineFunctionCode>
+                          <gmd:CI_OnLineFunctionCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_OnLineFunctionCode" codeListValue="information">information</gmd:CI_OnLineFunctionCode>
                         </gmd:function>
                       </gmd:CI_OnlineResource>
                     </gmd:onlineResource>
                   </gmd:CI_Contact>
                 </gmd:contactInfo>
                 <gmd:role>
-                  <gmd:CI_RoleCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_RoleCode"
-                       codeListValue="author">author</gmd:CI_RoleCode>
+                  <gmd:CI_RoleCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_RoleCode" codeListValue="author">author</gmd:CI_RoleCode>
                 </gmd:role>
             </gmd:CI_ResponsibleParty>
           </gmd:citedResponsibleParty>
@@ -126,12 +118,12 @@ issued: publication
     </gmd:MD_Georeferenceable>
 ```
 
-* Insert DOI for the document under `<gmd:CI_Citation>` under `<gmd:identificationInfo>` for the data release itself 
+* Insert DOI for the document under `<gmd:CI_Citation>` under `<gmd:identificationInfo>` for the data release itself. If DOI not known use a place holder (e.g. [[DOI_number]]) and replace it afterwards.
 ```
           <gmd:identifier>
             <gmd:MD_Identifier>
               <gmd:code>
-                <gco:CharacterString>doi:10.5066/F7SB44QS</gco:CharacterString>
+                <gco:CharacterString>https://doi.org/10.5066/F7SB44QS</gco:CharacterString>
               </gmd:code>
             </gmd:MD_Identifier>
 ```
@@ -141,7 +133,7 @@ after e.g.
                 <gco:CharacterString>sand/usgs/Projects/BBLEH/run071tRX/00_dir_roms.ncml</gco:CharacterString>
               </gmd:code>
 ```
-* Insert another `<gmd:citedResponsibleParty>` after `<gmd:citedResponsibleParty>` for people 
+* Insert another `<gmd:citedResponsibleParty>` after `<gmd:citedResponsibleParty>` for organizations (e.g. ScienceBase as publisher) or other people
 ```
           <gmd:citedResponsibleParty>
             <gmd:CI_ResponsibleParty>
@@ -149,8 +141,7 @@ after e.g.
                 <gco:CharacterString>U.S. Geological Survey</gco:CharacterString>
               </gmd:organisationName>
               <gmd:role>
-                <gmd:CI_RoleCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_RoleCode"
-                                         codeListValue="publisher">publisher</gmd:CI_RoleCode>
+                <gmd:CI_RoleCode codeList="http://www.ngdc.noaa.gov/metadata/published/xsd/schema/resources/Codelist/gmxCodelists.xml#CI_RoleCode" codeListValue="publisher">publisher</gmd:CI_RoleCode>
               </gmd:role>
             </gmd:CI_ResponsibleParty>
           </gmd:citedResponsibleParty>
