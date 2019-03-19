@@ -3,7 +3,7 @@
   * Some variables do not have CF standard name. e.g. sediment_bed_thickness
   * multiple entries of long, lat, coordinate_s_g1 etc. in automatically created ISO
 
-* Example links for units do not work. Using [this link](https://raw.githubusercontent.com/Unidata/UDUNITS-2/master/lib/udunits2-base.xml) for all units. e.g. 
+* Placeholders for links to units need to be replaced using [this link](https://raw.githubusercontent.com/Unidata/UDUNITS-2/master/lib/udunits2-base.xml) for all units. e.g. 
 
 `<gmd:units xlink:href="https://raw.githubusercontent.com/Unidata/UDUNITS-2/master/lib/udunits2-base.xml#meter"/>`
 
