@@ -14,7 +14,7 @@ Use the ncISO utility to create ISO metadata from ncml file. For more details se
 
 `java -Xms1024m -Xmx1024m -jar ncISO-2.3.4.jar -ts http://geoport-dev.whoi.edu/thredds/sand/usgs/Projects/BBLEH/run071tRX/catalog.xml -num 1 -depth 20 -iso true`
 
-### 3. Manual edits to ISO metadata
+### 3. Edits to ISO metadata
 
 This programmatically created metadata data is then [manually edited](https://github.com/zdefne-usgs/ocean-iso-metadata/wiki/Manual-edits-to-ISO-xml) to complete any missing parts and to enhance the content.
 
